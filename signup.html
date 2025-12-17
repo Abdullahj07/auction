@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+<div class="bg-white p-8 rounded-2xl shadow-lg w-full max-w-3xl">
+    <h2 class="text-3xl font-bold mb-8 text-center text-gray-800">Create Your Account</h2>
+
+    <form method="POST" enctype="multipart/form-data" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {% csrf_token %}
+
+        <!-- Name -->
+        <div>
+            <label class="block text-gray-700 mb-2">Full Name</label>
+            {{ form.name }}
+            {% if form.name.errors %}
+                <p class="text-red-500 text-sm mt-1">{{ form.name.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Email -->
+        <div>
+            <label class="block text-gray-700 mb-2">Email</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+                <p class="text-red-500 text-sm mt-1">{{ form.email.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Password -->
+        <div>
+            <label class="block text-gray-700 mb-2">Password</label>
+            {{ form.password }}
+            {% if form.password.errors %}
+                <p class="text-red-500 text-sm mt-1">{{ form.password.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Confirm Password -->
+        <div>
+            <label class="block text-gray-700 mb-2">Confirm Password</label>
+            {{ form.confirm_password }}
+            {% if form.confirm_password.errors %}
+                <p class="text-red-500 text-sm mt-1">{{ form.confirm_password.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Date of Birth -->
+        <div>
+            <label class="block text-gray-700 mb-2">Date of Birth</label>
+            {{ form.dob }}
+            {% if form.dob.errors %}
+                <p class="text-red-500 text-sm mt-1">{{ form.dob.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Profile Image Upload -->
+        <div class="md:col-span-2">
+            <label class="block text-gray-700 mb-2">Profile Picture</label>
+            <div class="flex items-center space-x-4">
+                <!-- Preview Circle -->
+                <div class="w-24 h-24 rounded-full overflow-hidden bg-gray-200 flex items-center justify-center">
+                    <img id="previewImage" src="" alt="Preview" class="hidden w-full h-full object-cover">
+                    <span id="noImageText" class="text-gray-400 text-sm">No Image</span>
+                </div>
+
+                <!-- Upload Button -->
+                <div class="relative">
+                    <button type="button" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition">
+                        Upload
+                    </button>
+                    {{ form.profile_image }}
+                </div>
+            </div>
+            {% if form.profile_image.errors %}
+                <p class="text-red-500 text-sm mt-2">{{ form.profile_image.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Submit -->
+        <div class="md:col-span-2">
+            <button type="submit"
+                    class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                Sign Up
+            </button>
+        </div>
+
+        <!-- Login Link -->
+        <div class="md:col-span-2 text-center text-gray-600">
+            Already have an account?
+            <a href="{% url 'userlogin' %}" class="text-blue-600 font-semibold hover:underline">Login</a>
+        </div>
+
+    </form>
+</div>
+
+<!-- Profile Image Preview -->
+<script>
+document.getElementById("id_profile_image").addEventListener("change", function(event) {
+    const file = event.target.files[0];
+    const preview = document.getElementById("previewImage");
+    const text = document.getElementById("noImageText");
+
+    if(file) {
+        preview.src = URL.createObjectURL(file);
+        preview.classList.remove("hidden");
+        text.classList.add("hidden");
+    }
+});
+</script>
+
+<!-- SweetAlert Messages -->
+{% if messages %}
+<div id="django-messages" class="hidden">
+    {% for message in messages %}
+    <div class="message" data-tags="{{ message.tags|escape }}" data-text="{{ message|escape }}"></div>
+    {% endfor %}
+</div>
+<script>
+document.querySelectorAll("#django-messages .message").forEach(function(el) {
+    const icon = el.getAttribute("data-tags");
+    const text = el.getAttribute("data-text");
+    Swal.fire({
+        icon: icon,
+        text: text,
+        confirmButtonText: "OK",
+        customClass: {
+            confirmButton: "bg-blue-600 text-white px-4 py-2 rounded-lg"
+        }
+    });
+});
+</script>
+{% endif %}
+
+</body>
+</html>

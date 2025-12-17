@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md">
+    <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">Login to Your Account</h2>
+
+    <form method="POST" class="space-y-5">
+        {% csrf_token %}
+        
+        {{ form.email.label_tag }}
+        {{ form.email }}
+
+        {{ form.password.label_tag }}
+        {{ form.password }}
+
+        <button type="submit" class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition">
+            Login
+        </button>
+    </form>
+
+    <p class="text-center text-gray-600 mt-5">
+      Don't have an account?
+      <a href="{% url 'usersignup' %}" class="text-blue-500 hover:underline">Sign up</a>
+    </p>
+  </div>
+
+  {% if messages %}
+    <script>
+        {% for message in messages %}
+            Swal.fire({
+                icon: "{{ message.tags }}",
+                text: "{{ message }}",
+                customClass: {
+                    confirmButton: 'bg-green-500 text-white hover:bg-green-600 focus:ring-4 focus:ring-green-300',
+                    title: 'text-lg font-semibold'
+                }
+            });
+        {% endfor %}
+    </script>
+  {% endif %}
+</body>
+</html>
